@@ -1,28 +1,143 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gareth</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gareth — 把学到的做成能用的小工具</title>
+<meta name="description" content="Gareth，大一计算机在读，用 Java 和 Python 打后端与数据基础，探索有实际用处的 AI 小工具。">
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #0d1117; color: #e6edf3; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2rem; text-align: center; }
-  main { max-width: 640px; }
-  h1 { font-size: 3.5rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.5rem; }
-  .subtitle { font-size: 1.25rem; color: #7ee787; margin-bottom: 1.5rem; }
-  p { font-size: 1.1rem; line-height: 1.7; color: #c9d1d9; margin-bottom: 2rem; }
-  a.github { display: inline-block; padding: 0.75rem 1.5rem; border: 1px solid #30363d; border-radius: 8px; color: #e6edf3; text-decoration: none; font-weight: 600; transition: background 0.2s, border-color 0.2s; }
-  a.github:hover { background: #161b22; border-color: #7ee787; }
-  footer { margin-top: 4rem; color: #8b949e; font-size: 0.9rem; }
+  :root{
+    --bg:#F8FAFC; --card:#FFFFFF; --ink:#0F172A; --muted:#64748B;
+    --line:#E2E8F0; --badge-bg:#F1F5F9; --badge-ink:#334155; --link:#0369A1;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    font-size:15.5px; line-height:1.7; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:660px; margin:0 auto; padding:0 24px 64px}
+  header.hero{
+    margin:0 -24px; padding:56px 24px 40px;
+    background:linear-gradient(180deg,#EFF6FF 0%,var(--bg) 100%);
+  }
+  .status{
+    display:inline-block; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:12.5px; color:var(--badge-ink); background:var(--badge-bg);
+    border:1px solid var(--line); border-radius:999px; padding:2px 12px; margin-bottom:20px;
+  }
+  h1{font-size:26px; line-height:1.3; margin:0 0 16px; font-weight:700}
+  .lede{margin:0 0 24px; color:var(--ink)}
+  .actions{display:flex; flex-wrap:wrap; gap:12px}
+  .btn{
+    display:inline-flex; align-items:center; min-height:44px; padding:8px 20px;
+    border-radius:8px; border:1px solid var(--ink); background:var(--ink); color:#fff;
+    text-decoration:none; font-size:14.5px; font-weight:600;
+  }
+  .btn.ghost{background:transparent; color:var(--ink)}
+  .btn:hover{opacity:.85}
+  a{color:var(--link); text-underline-offset:3px}
+  a:focus-visible,.btn:focus-visible{outline:2px solid var(--link); outline-offset:3px}
+  section{padding:40px 0 0}
+  h2{
+    font-size:13px; letter-spacing:.14em; color:var(--muted); font-weight:600;
+    margin:0 0 20px; padding-bottom:12px; border-bottom:1px solid var(--line);
+  }
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:10px;
+    padding:24px; box-shadow:0 1px 3px rgba(15,23,42,.05);
+  }
+  .card-head{display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-bottom:12px}
+  .card h3{font-size:20px; margin:0; line-height:1.3}
+  .badge{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:12.5px;
+    color:var(--badge-ink); background:var(--badge-bg); border-radius:999px; padding:2px 10px;
+  }
+  .card p{margin:0 0 12px}
+  .tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:16px}
+  .tag{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:12.5px;
+    color:var(--muted); border:1px solid var(--line); border-radius:6px; padding:2px 8px;
+  }
+  .plan{color:var(--muted); font-size:14px; margin:16px 0 0}
+  ul.learn{list-style:none; margin:0; padding:0}
+  ul.learn li{padding:14px 0; border-bottom:1px solid var(--line)}
+  ul.learn li:last-child{border-bottom:none}
+  ul.learn strong{display:block; font-size:15.5px}
+  ul.learn span{color:var(--muted); font-size:14.5px}
+  .note{color:var(--muted); font-size:14px; margin:16px 0 0}
+  footer{margin-top:48px; padding-top:24px; border-top:1px solid var(--line); color:var(--muted); font-size:14px}
+  footer p{margin:0 0 8px}
+  footer .links{display:flex; flex-wrap:wrap; gap:8px 24px}
+  footer a{display:inline-flex; align-items:center; min-height:44px}
+  @media (max-width:640px){
+    .wrap{padding:0 20px 48px}
+    header.hero{margin:0 -20px; padding:40px 20px 32px}
+    h1{font-size:22px}
+    .card{padding:18px}
+    section{padding-top:32px}
+  }
 </style>
 </head>
 <body>
-<main>
-  <h1>Gareth</h1>
-  <div class="subtitle">Computer Science Student &middot; Learning to Code</div>
-  <p>Hi, I'm Gareth, a computer science student. I'm currently learning programming and building small projects to practice. This page is my personal corner on the internet &mdash; more projects coming soon.</p>
-  <a class="github" href="https://github.com/garethdoudou">GitHub</a>
-</main>
-<footer>&copy; 2026 Gareth</footer>
+<div class="wrap">
+  <header class="hero">
+    <span class="status">寒假闭关造第一个工具中</span>
+    <h1>你好，我是 Gareth。</h1>
+    <p class="lede">大一计算机在读，正在用 Java 和 Python 打后端与数据基础，探索有实际用处的 AI 小工具。比起攒一堆语法笔记，我更喜欢做出别人顺手能用的东西。</p>
+    <nav class="actions" aria-label="快捷入口">
+      <a class="btn" href="https://github.com/garethdoudou">GitHub</a>
+      <a class="btn ghost" href="https://github.com/garethdoudou/garethdoudou/issues">留言</a>
+    </nav>
+  </header>
+
+  <main>
+    <section aria-label="作品">
+      <h2>作品</h2>
+      <article class="card">
+        <div class="card-head">
+          <h3>PeelCode</h3>
+          <span class="badge">筹备中 · 寒假开发</span>
+        </div>
+        <p>看懂代码，合上就敲不出；AI 写的代码，没长在手上。</p>
+        <p>PeelCode 把代码剥成挖空、骨架、盲打工单，手敲到测试红转绿，才算真的会。已完成想法拍板，寒假手敲最小可用版。</p>
+        <div class="tags" aria-label="技术标签">
+          <span class="tag">Java 学习中</span>
+          <span class="tag">Python 学习中</span>
+        </div>
+      </article>
+      <p class="plan">当前计划：先找同学实测盲打效果，验证真实价值后再探索小闭环，寒假后据实复盘。</p>
+    </section>
+
+    <section aria-label="学习与打底">
+      <h2>学习与打底</h2>
+      <ul class="learn">
+        <li>
+          <strong>Java</strong>
+          <span>已学到 OOP、final 与类设计；下一步集合框架与后端基础。</span>
+        </li>
+        <li>
+          <strong>Python</strong>
+          <span>已学到函数与 lambda；下一步数据处理与 AI 接口。</span>
+        </li>
+        <li>
+          <strong>后端与数据</strong>
+          <span>先把地基打牢，再用 AI 应用做差异化。</span>
+        </li>
+      </ul>
+      <p class="note">日常练习库保持私有，不公开凑数；攒够可复用模块，再整理开源。</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>想聊聊工具想法，或者哪里不好用，欢迎留言。</p>
+    <div class="links">
+      <a href="https://github.com/garethdoudou/garethdoudou/issues">通过 GitHub Issue 留言</a>
+      <a href="https://github.com/garethdoudou">GitHub 主页</a>
+    </div>
+    <p>© Gareth · 把学到的做成能用的</p>
+  </footer>
+</div>
 </body>
 </html>
